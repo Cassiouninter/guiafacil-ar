@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GuiaFácil AR</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Cabeçalho do aplicativo -->
+    <div class="cabecalho">
+
+        <h1>GuiaFácil AR</h1>
+
+        <p>Guia de localização em Realidade Aumentada</p>
+
+        <div id="status">
+            Aguardando reconhecimento da imagem...
+        </div>
+
+    </div>
+
+
+    <!-- Cena de realidade aumentada -->
+    <a-scene
+        mindar-image="imageTargetSrc: ./targets.mind;"
+        color-space="sRGB"
+        renderer="colorManagement: true"
+        vr-mode-ui="enabled: false"
+        device-orientation-permission-ui="enabled: false">
+
+        <!-- Câmera -->
+        <a-camera
+            position="0 0 0"
+            look-controls="enabled: false">
+        </a-camera>
+
+
+        <!-- MARCADOR DA SALA -->
+        <a-entity
+            id="marcadorSala"
+            mindar-image-target="targetIndex: 1">
+
+            <!-- Seta verde animada -->
+            <a-entity
+                animation="property: position; to: 0 0.13 0; dir: alternate; dur: 900; loop: true">
+
+                <a-cylinder
+                    color="#168B55"
+                    height="0.35"
+                    radius="0.035"
+                    position="0 0.05 0.1">
+                </a-cylinder>
+
+                <a-cone
+                    color="#168B55"
+                    radius-bottom="0.13"
+                    radius-top="0"
+                    height="0.25"
+                    position="0 0.32 0.1">
+                </a-cone>
+
+            </a-entity>
+
+            <!-- Destino -->
+            <a-text
+                value="COZINHA"
+                color="#164B35"
+                align="center"
+                width="2"
+                position="0 -0.35 0.1">
+            </a-text>
+
+        </a-entity>
+
+
+        <!-- MARCADOR DA COZINHA -->
+        <a-entity
+            id="marcadorCozinha"
+            mindar-image-target="targetIndex: 0">
+
+            <!-- Seta azul animada -->
+            <a-entity
+                animation="property: position; to: 0 0.13 0; dir: alternate; dur: 900; loop: true">
+
+                <a-cylinder
+                    color="#1976D2"
+                    height="0.35"
+                    radius="0.035"
+                    position="0 0.05 0.1">
+                </a-cylinder>
+
+                <a-cone
+                    color="#1976D2"
+                    radius-bottom="0.13"
+                    radius-top="0"
+                    height="0.25"
+                    position="0 0.32 0.1">
+                </a-cone>
+
+            </a-entity>
+
+            <!-- Destino -->
+            <a-text
+                value="SALA"
+                color="#164B35"
+                align="center"
+                width="2"
+                position="0 -0.35 0.1">
+            </a-text>
+
+        </a-entity>
+
+    </a-scene>
+
+
+    <!-- Arquivo JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+
+/* Configuração geral */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+}
+
+/* Cabeçalho do aplicativo */
+.cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 0 15px;
+    text-align: center;
+    z-index: 10;
+    color: white;
+    background: linear-gradient(135deg, #164B35, #21865B);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.20);
+    pointer-events: none;
+}
+
+/* Nome do aplicativo */
+.cabecalho h1 {
+    margin: 5px;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Subtítulo */
+.cabecalho p {
+    margin: 5px;
+    font-size: 13px;
+    color: #e0f2e9;
+}
+
+/* Mensagem de orientação */
+#status {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 16px;
+    background: white;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #164B35;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Adaptação para celulares */
+@media (max-width: 600px) {
+
+    .cabecalho h1 {
+        font-size: 22px;
+    }
+
+    .cabecalho p {
+        font-size: 12px;
+    }
+
+    #status {
+        font-size: 12px;
+        padding: 9px 13px;
+        max-width: 85%;
+    }
+
+}
